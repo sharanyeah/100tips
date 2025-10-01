@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Tips for a Better Life - LessWrong</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Warnock Pro', 'Freight Text', 'Garamond', 'Times New Roman', serif;
+            background: #fff;
+            color: #000;
+            line-height: 1.65;
+            display: flex;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 80px 0 48px 0;
+            background: #fafafa;
+            border-right: 1px solid #ececec;
+        }
+
+        .sidebar-inner {
+            padding: 0 32px;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 2px;
+        }
+
+        .sidebar-nav a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            padding: 10px 16px;
+            transition: all 0.2s ease;
+            line-height: 1.4;
+            border-radius: 6px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            position: relative;
+        }
+
+        .sidebar-nav a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background: #5f9b65;
+            border-radius: 0 2px 2px 0;
+            transition: height 0.2s ease;
+        }
+
+        .sidebar-nav a:hover {
+            color: #000;
+            background: rgba(0, 0, 0, 0.03);
+            transform: translateX(2px);
+        }
+
+        .sidebar-nav a.active {
+            color: #000;
+            font-weight: 500;
+            background: rgba(95, 155, 101, 0.08);
+        }
+
+        .sidebar-nav a.active::before {
+            height: 20px;
+        }
+
+        /* Main Container */
+        .container {
+            margin-left: 260px;
+            max-width: 900px;
+            width: 100%;
+            padding: 80px 120px 120px;
+            min-height: 100vh;
+        }
+
+        /* Article Header */
+        .article-header {
+            margin-bottom: 64px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: #000;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* Article Content */
+        .article-content {
+            background: #fff;
+            padding: 0;
+        }
+
+        .article-content h2 {
+            font-size: 32px;
+            font-weight: 400;
+            margin: 72px 0 32px 0;
+            color: #000;
+            letter-spacing: -0.3px;
+            scroll-margin-top: 40px;
+        }
+
+        .article-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .article-content p {
+            margin-bottom: 24px;
+            font-size: 19px;
+            line-height: 1.65;
+            color: #000;
+            opacity: 0.92;
+        }
+
+        .article-content ol {
+            counter-reset: item;
+            list-style: none;
+            margin-bottom: 48px;
+        }
+
+        .article-content li {
+            counter-increment: item;
+            margin-bottom: 20px;
+            padding-left: 48px;
+            position: relative;
+            font-size: 19px;
+            line-height: 1.65;
+            opacity: 0.92;
+            transition: opacity 0.2s ease;
+        }
+
+        .article-content li:hover {
+            opacity: 1;
+        }
+
+        .article-content li::before {
+            content: counter(item) ".";
+            position: absolute;
+            left: 0;
+            font-weight: 400;
+            color: #999;
+            transition: color 0.2s ease;
+        }
+
+        .article-content li:hover::before {
+            color: #5f9b65;
+        }
+
+        .article-content a {
+            color: #000;
+            text-decoration: none;
+            border-bottom: 1px solid #d0d0d0;
+            transition: all 0.2s ease;
+        }
+
+        .article-content a:hover {
+            border-bottom-color: #000;
+            opacity: 0.7;
+        }
+
+        .article-content em {
+            font-style: italic;
+            color: #000;
+            opacity: 0.85;
+        }
+
+        .article-content strong {
+            font-weight: 600;
+        }
+
+        /* Comments Section */
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Scrollbar styling */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #d5d5d5;
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #bbb;
+        }
+
+        /* Fade in animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .article-header {
+            animation: fadeInUp 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+        }
+
+        .article-content > * {
+            animation: fadeInUp 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+        }
+
+        .article-content > *:nth-child(1) { animation-delay: 0.1s; }
+        .article-content > *:nth-child(2) { animation-delay: 0.15s; }
+        .article-content > *:nth-child(3) { animation-delay: 0.2s; }
+        .article-content > *:nth-child(4) { animation-delay: 0.25s; }
+        .article-content > *:nth-child(5) { animation-delay: 0.3s; }
+        .article-content > *:nth-child(6) { animation-delay: 0.35s; }
+        .article-content > *:nth-child(7) { animation-delay: 0.4s; }
+        .article-content > *:nth-child(8) { animation-delay: 0.45s; }
+        .article-content > *:nth-child(9) { animation-delay: 0.5s; }
+        .article-content > *:nth-child(10) { animation-delay: 0.55s; }
+
+        /* Smooth transitions on hover */
+        .article-content a,
+        .sidebar-nav a {
+            transition: all 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        /* Parallax-like effect on scroll */
+        @media (prefers-reduced-motion: no-preference) {
+            .article-header {
+                transition: transform 0.1s ease-out;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+
+            .container {
+                margin-left: 240px;
+                padding: 60px 60px 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .container {
+                margin-left: 0;
+                padding: 40px 24px 80px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .article-content h2 {
+                font-size: 26px;
+            }
+
+            .article-content p,
+            .article-content li {
+                font-size: 17px;
+            }
+
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 1001;
+                background: #fafafa;
+                border: 1px solid #ececec;
+                border-radius: 8px;
+                padding: 12px;
+                cursor: pointer;
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <aside class="sidebar">
+        <div class="sidebar-inner">
+            <div class="sidebar-title">Contents</div>
+            <ul class="sidebar-nav">
+            <li><a href="#possessions" class="active">Possessions</a></li>
+            <li><a href="#cooking">Cooking</a></li>
+            <li><a href="#productivity">Productivity</a></li>
+            <li><a href="#body">Body</a></li>
+            <li><a href="#success">Success</a></li>
+            <li><a href="#rationality">Rationality</a></li>
+            <li><a href="#self">Self</a></li>
+            <li><a href="#hazards">Hazards</a></li>
+            <li><a href="#others">Others</a></li>
+            <li><a href="#relationships">Relationships</a></li>
+            <li><a href="#compassion">Compassion</a></li>
+            <li><a href="#joy">Joy</a></li>
+        </ul>
+        </div>
+    </aside>
+
+    <div class="container">
+        <article>
+            <div class="article-header">
+                <h1>100 Tips for a Better Life</h1>
+                <p class="subtitle">A curated collection of practical advice for improving your daily life, from productivity hacks to relationship wisdom.</p>
+            </div>
+
+            <div class="article-content">
+                <p><em>(Cross-posted from my blog)</em></p>
+                
+                <p>The other day I made an advice thread based on Jacobian's from last year! If you know a source for one of these, shout and I'll edit it in.</p>
+
+                <h2 id="possessions">Possessions</h2>
+                <ol>
+                    <li>If you want to find out about people's opinions on a product, google &lt;product&gt; reddit. You'll get real people arguing, as compared to the SEO'd Google results.</li>
+                    <li>Some banks charge you $20 a month for an account, others charge you 0. If you're with one of the former, have a good explanation for what those $20 are buying.</li>
+                    <li>Things you use for a significant fraction of your life (bed: 1/3rd, office-chair: 1/4th) are worth investing in.</li>
+                    <li>"Where is the good knife?" If you're looking for your good X, you have bad Xs. Throw those out.</li>
+                    <li>If your work is done on a computer, get a second monitor. Less time navigating between windows means more time for thinking.</li>
+                    <li>Establish clear rules about when to throw out old junk. Once clear rules are established, junk will probably cease to be a problem.</li>
+                    <li>Don't buy CDs for people. They have Spotify. Buy them merch from a band they like instead.</li>
+                    <li>When buying things, time and money trade-off against each other. If you're low on money, take more time to find deals.</li>
+                </ol>
+
+                <h2 id="cooking">Cooking</h2>
+                <ol start="9">
+                    <li>Steeping minutes: Green at 3, black at 4, herbal at 5. Good tea is that simple!</li>
+                    <li>Food actually can be both cheap, healthy, tasty, and relatively quick to prepare.</li>
+                    <li>Cooking pollutes the air. Opening windows for a few minutes after cooking can dramatically improve air quality.</li>
+                    <li>Food taste can be made much more exciting through simple seasoning. Buy a few herbs and spices and experiment away.</li>
+                    <li>When googling a recipe, precede it with 'best'. You'll find better recipes.</li>
+                </ol>
+
+                <h2 id="productivity">Productivity</h2>
+                <ol start="14">
+                    <li>Advanced search features are a fast way to create tighter search statements. Learn to use operators like <em>-exclude</em> and <em>"exact match"</em>.</li>
+                    <li>You can automate mundane computer tasks with Autohotkey (or AppleScript). If you keep doing a sequence "so simple a computer can do it", make the computer do it.</li>
+                    <li>Learn keyboard shortcuts. They're easy to learn and you'll get tasks done faster and easier.</li>
+                    <li><strong>Done is better than perfect.</strong></li>
+                    <li>Keep your desk and workspace bare. Treat every object as an imposition upon your attention, because it is.</li>
+                    <li>Reward yourself after completing challenges, even badly.</li>
+                </ol>
+
+                <h2 id="success">Success</h2>
+                <ol start="25">
+                    <li>History remembers those who got to market first. Getting your creation out into the world is more important than getting it perfect.</li>
+                    <li>Are you on the fence about breaking up or leaving your job? You should probably go ahead and do it. People, on average, end up happier when they take the plunge.</li>
+                    <li>Discipline is superior to motivation. The former can be trained, the latter is fleeting.</li>
+                    <li>You can improve your communication skills with practice much more effectively than you can improve your intelligence with practice.</li>
+                    <li>You do not live in a video game. There are no pop-up warnings if you're about to do something foolish. You have to create your own warnings.</li>
+                </ol>
+
+                <h2 id="joy">Joy</h2>
+                <ol start="91">
+                    <li>Human mood and well-being are heavily influenced by simple things: Exercise, good sleep, light, being in nature. It's cheap to experiment with these.</li>
+                    <li>You have vanishingly little political influence and every thought you spend on politics will probably come to nothing. Consider building things instead.</li>
+                    <li>Sturgeon's law states that 90% of everything is crap. If you dislike poetry, or fine art, or anything, it's possible you've only ever seen the crap. Go looking!</li>
+                    <li>You don't have to love your job. Jobs can be a way to make money. Many people live fine lives in okay jobs by using the money they make on things they care about.</li>
+                    <li>If other people having it worse than you means you can't be sad, then other people having it better than you would mean you can't be happy. Feel what you feel.</li>
+                </ol>
+            </div>
+        </article>
+    </div>
+
+    <script>
+        // Smooth scroll for sidebar navigation
+        document.querySelectorAll('.sidebar-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.sidebar-nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Smooth scroll to section
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Update active link on scroll with intersection observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.sidebar-nav a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-100px 0px -66%',
+            threshold: 0.1
+        });
+
+        // Observe all section headings
+        document.querySelectorAll('h2[id]').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.querySelector('.sidebar').classList.toggle('open');
+        }
+
+        // Subtle parallax effect on scroll
+        let ticking = false;
+        let lastScrollY = 0;
+
+        window.addEventListener('scroll', () => {
+            lastScrollY = window.scrollY;
+            
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const header = document.querySelector('.article-header');
+                    if (header && window.innerWidth > 768) {
+                        const scrolled = lastScrollY * 0.3;
+                        header.style.transform = `translateY(${scrolled}px)`;
+                        header.style.opacity = Math.max(0.3, 1 - lastScrollY / 400);
+                    }
+                    ticking = false;
+                });
+                
+                ticking = true;
+            }
+        });
+    </script>
+</body>
+</html>
